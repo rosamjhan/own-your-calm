@@ -62,9 +62,9 @@
   }
   header.top{
     display:flex;
-    align-items:baseline;
+    align-items:center;
     justify-content:space-between;
-    gap:12px;
+    gap:10px;
     margin-bottom:22px;
   }
   .brand{
@@ -73,6 +73,8 @@
     letter-spacing:.16em;
     color:var(--clay);
     font-weight:600;
+    line-height:1.25;
+    min-width:0;
   }
   .brand small{
     display:block;
@@ -82,8 +84,30 @@
     color:var(--ink2);
     font-weight:400;
     margin-top:2px;
+    white-space:nowrap;
   }
+  html[lang="en"] .brand{font-size:12px; letter-spacing:.14em}
+  .tools{display:flex; align-items:center; gap:10px; flex:0 0 auto}
   .mark{width:34px;height:34px;flex:0 0 34px;opacity:.9}
+  .lang{
+    display:inline-flex; align-items:center; padding:2px;
+    border:1px solid var(--line); border-radius:999px; background:var(--card-2);
+  }
+  .lang button{
+    border:0; background:transparent; color:var(--ink2);
+    font-family:inherit; font-size:12px; line-height:1; letter-spacing:0;
+    padding:6px 9px; border-radius:999px; cursor:pointer; white-space:nowrap;
+  }
+  .lang button.on{background:var(--clay); color:var(--clay-ink); font-weight:600}
+  .wordmark{
+    display:flex; align-items:center; gap:12px;
+    margin:2px 0 16px;
+    font-family:Hahmlet, serif; font-weight:600;
+    font-size:13.5px; letter-spacing:.26em; line-height:1.3;
+    color:var(--clay);
+  }
+  .wordmark::before{content:""; display:block; width:26px; height:1px; background:var(--clay); opacity:.55; flex:0 0 26px}
+  .wordmark[hidden]{display:none}
 
   h1,h2,h3,h4{font-family:Hahmlet, serif; font-weight:600; letter-spacing:-.015em; margin:0}
   p{margin:0}
@@ -241,16 +265,23 @@
 <div class="wrap">
 
   <header class="top">
-    <div class="brand">숨결<small id="brandsub">명상 진단</small></div>
-    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
-      <circle cx="20" cy="20" r="15" fill="none" stroke="var(--clay)" stroke-width="1.2" opacity=".55"/>
-      <path d="M20 5 A15 15 0 0 1 35 20" fill="none" stroke="var(--clay)" stroke-width="2.4" stroke-linecap="round"/>
-      <circle cx="20" cy="20" r="3.4" fill="var(--clay)"/>
-    </svg>
+    <div class="brand"><span id="brandname">숨결</span><small id="brandsub">명상 진단</small></div>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language / 언어">
+        <button type="button" data-lang="ko" class="on" aria-pressed="true">한국어</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="15" fill="none" stroke="var(--clay)" stroke-width="1.2" opacity=".55"/>
+        <path d="M20 5 A15 15 0 0 1 35 20" fill="none" stroke="var(--clay)" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="20" cy="20" r="3.4" fill="var(--clay)"/>
+      </svg>
+    </div>
   </header>
 
   <!-- 시작 -->
   <section id="start" class="screen on">
+    <p class="wordmark" id="swordmark">OWN YOUR CALM</p>
     <p class="kicker" id="skicker"></p>
     <h1 id="stitle"></h1>
     <p class="lead" id="slead"></p>
@@ -411,16 +442,20 @@
 </div>
 
 <script src="locales/ko.js"></script>
-<!-- 영어판을 붙일 때: <script src="locales/en.js"></script> 를 여기에 한 줄 추가 -->
+<script src="locales/en.js"></script>
 <script src="scoring.js"></script>
 <script>
 (function () {
   "use strict";
 
-  /* ── 로케일 선택 ───────────────────────────── */
+  /* ── 로케일 선택 ─────────────────────────────
+   * 첫 화면의 한국어 / English 버튼으로 고른 언어를 localStorage(sb_lang)에 저장합니다.
+   * 저장된 값이 없으면 브라우저 언어와 무관하게 한국어가 기본값입니다. */
+  var LANG_KEY = "sb_lang";
   function pickLocale() {
-    var want = (navigator.language || "ko").slice(0, 2).toLowerCase();
-    return window.LOCALES[want] ? want : "ko";
+    var saved = null;
+    try { saved = localStorage.getItem(LANG_KEY); } catch (e) {}
+    return (saved && window.LOCALES && window.LOCALES[saved]) ? saved : "ko";
   }
   var LOCALE = pickLocale();
   var T = window.LOCALES[LOCALE] || window.LOCALES.ko;
@@ -954,8 +989,55 @@
     renderStart();
   });
 
+  /* ── 언어 전환 ─────────────────────────────── */
+  function applyLocale() {
+    document.documentElement.lang = LOCALE;
+    if (U.docTitle) document.title = U.docTitle;
+    var md = document.querySelector('meta[name="description"]');
+    if (md && U.docDesc) md.setAttribute("content", U.docDesc);
+    document.getElementById("brandname").textContent = U.brand;
+    document.getElementById("brandsub").textContent = U.brandSub;
+    var wm = document.getElementById("swordmark");
+    wm.textContent = U.wordmark || "";
+    /* 머리말 브랜드와 같은 문구면 첫 화면 워드마크 줄은 겹치므로 숨긴다(영문판). */
+    wm.hidden = !U.wordmark || U.wordmark === U.brand;
+    Array.prototype.forEach.call(document.querySelectorAll(".lang button"), function (b) {
+      var on = b.getAttribute("data-lang") === LOCALE;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function switchLang(lang) {
+    if (lang === LOCALE || !window.LOCALES || !window.LOCALES[lang]) return;
+    LOCALE = lang;
+    T = window.LOCALES[lang];
+    U = T.ui;
+    QS = T.questions;
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    applyLocale();
+    /* 진단을 마친 상태(결과 화면·첫 화면)는 같은 결과를 새 언어로 다시 그린다.
+     * 푸는 도중이면 답한 진행도는 비우고 첫 화면부터 새 언어로 시작한다. */
+    if (allAnswered()) {
+      if (screens.result.classList.contains("on")) {
+        renderResult(S.score(answers, QS));
+      } else {
+        renderStart();
+      }
+    } else {
+      clearAll();
+      renderStart();
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".lang button"), function (b) {
+    b.addEventListener("click", function () {
+      switchLang(b.getAttribute("data-lang"));
+    });
+  });
+
   /* ── 첫 화면 ───────────────────────────────── */
-  document.getElementById("brandsub").textContent = U.brandSub;
+  applyLocale();
   renderStart();
 })();
 </script>

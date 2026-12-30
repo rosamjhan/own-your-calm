@@ -3,10 +3,9 @@
  * 화면에 보이는 문장은 전부 이 파일에 있습니다. index.html 과 scoring.js 에는
  * 문항·보기·결과·버튼의 '문장'이 없고, 여기의 id 로만 찾아 씁니다.
  *
- * 영어판을 붙일 때:
- *   1) 같은 키 구조로 locales/en.js 를 만들고 window.LOCALES.en = { ... } 로 등록합니다.
- *   2) index.html 의 <script src="locales/ko.js"> 아래에 <script src="locales/en.js"> 한 줄을 더합니다.
- *   3) 기기의 언어(navigator.language)가 'en'이면 자동으로 en 이 선택됩니다. (index.html 의 pickLocale)
+ * 영어판 locales/en.js 는 같은 키 구조로 window.LOCALES.en = { ... } 를 등록합니다.
+ * 언어는 첫 화면의 한국어 / English 버튼으로 고르고 localStorage(sb_lang)에 저장합니다.
+ * 저장된 값이 없으면 한국어가 기본값입니다.
  * 값이 비어 있는 키를 만들지 마세요. 문장이 없으면 한국어로 떨어집니다.
  */
 window.LOCALES = window.LOCALES || {};
@@ -17,10 +16,13 @@ window.LOCALES.ko = {
   ui: {
     brand: "숨결",
     brandSub: "명상 진단",
+    wordmark: "OWN YOUR CALM",
+    docTitle: "숨결 명상 진단",
+    docDesc: "15문항으로 지금의 잠·몸·마음 상태를 살피고, 나에게 맞는 명상 세 가지와 7일 계획을 골라 드립니다.",
     startKicker: "명상 진단 · 15문항",
     startTitle: "나에게 맞는 명상을 찾습니다",
     startLead:
-      "지금의 잠, 몸, 마음 상태를 15문항으로 묻고, 그에 맞는 명상 세 가지를 골라 드립니다. 정답은 없고, 오늘의 나를 고르시면 됩니다.",
+      "번아웃·수면·불안으로 지친 날, 지금 내 상태에 맞는 명상을 찾아 드립니다. 잠·몸·마음 상태를 15문항으로 묻고 그에 맞는 명상 세 가지를 골라 드립니다. 정답은 없고, 오늘의 나를 고르시면 됩니다.",
     startMeta: "약 3분 · 유튜브로 바로 재생",
     startBtn: "진단 시작하기",
     resumeBtn: "이어서 하기",
