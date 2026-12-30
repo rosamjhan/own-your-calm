@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F1E8DA">
+<title>숨결 명상 진단</title>
+<meta name="description" content="15문항으로 지금의 잠·몸·마음 상태를 살피고, 나에게 맞는 명상 세 가지와 7일 계획을 골라 드립니다.">
+<meta property="og:title" content="숨결 명상 진단">
+<meta property="og:description" content="15문항으로 지금의 잠·몸·마음에 맞는 명상 세 가지와 7일 계획을 골라 드립니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3E%3Crect%20width='40'%20height='40'%20rx='9'%20fill='%23F1E8DA'/%3E%3Ccircle%20cx='20'%20cy='20'%20r='15'%20fill='none'%20stroke='%23AE6844'%20stroke-width='1.6'%20opacity='.55'/%3E%3Cpath%20d='M20%205%20A15%2015%200%200%201%2035%2020'%20fill='none'%20stroke='%23AE6844'%20stroke-width='3'%20stroke-linecap='round'/%3E%3Ccircle%20cx='20'%20cy='20'%20r='3.8'%20fill='%23AE6844'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --bg:#F1E8DA;
+    --card:#FBF7EE;
+    --card-2:#F6EFE2;
+    --ink:#2C241C;
+    --ink2:#6E6153;
+    --line:#DCCFBB;
+    --clay:#AE6844;
+    --clay-ink:#FFF8F1;
+    --clay-soft:#EBD8C6;
+    --moss:#6B7C60;
+    --shadow:0 1px 0 rgba(44,36,28,.04), 0 8px 24px rgba(80,60,40,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#191512;
+      --card:#231D18;
+      --card-2:#2A231C;
+      --ink:#F2EADD;
+      --ink2:#B3A492;
+      --line:#3B2F25;
+      --clay:#D9906A;
+      --clay-ink:#221812;
+      --clay-soft:#4A352A;
+      --moss:#8EA37E;
+      --shadow:0 1px 0 rgba(0,0,0,.2), 0 10px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size:17px;
+    line-height:1.62;
+    letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:560px;
+    margin:0 auto;
+    padding:22px 20px calc(48px + env(safe-area-inset-bottom));
+    min-height:100vh;
+  }
+  header.top{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:22px;
+  }
+  .brand{
+    font-family:Hahmlet, serif;
+    font-size:15px;
+    letter-spacing:.16em;
+    color:var(--clay);
+    font-weight:600;
+  }
+  .brand small{
+    display:block;
+    font-family:Pretendard, sans-serif;
+    font-size:11px;
+    letter-spacing:.06em;
+    color:var(--ink2);
+    font-weight:400;
+    margin-top:2px;
+  }
+  .mark{width:34px;height:34px;flex:0 0 34px;opacity:.9}
+
+  h1,h2,h3,h4{font-family:Hahmlet, serif; font-weight:600; letter-spacing:-.015em; margin:0}
+  p{margin:0}
+
+  .screen{display:none}
+  .screen.on{display:block; animation:fade .28s ease}
+  @keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion: reduce){
+    .screen.on{animation:none}
+    *{scroll-behavior:auto}
+  }
+
+  /* ── 시작 ───────────────────────────── */
+  .kicker{
+    font-size:12.5px; letter-spacing:.1em; color:var(--moss);
+    text-transform:none; margin-bottom:10px; font-weight:600;
+  }
+  #start h1{font-size:33px; line-height:1.34; margin-bottom:14px}
+  .lead{color:var(--ink2); font-size:16.5px; line-height:1.72}
+  .meta{
+    display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    margin:18px 0 26px; font-size:14px; color:var(--ink2);
+  }
+  .meta span{display:inline-flex; align-items:center; gap:6px}
+  .meta i{width:4px;height:4px;border-radius:50%;background:var(--line);display:inline-block}
+
+  .btn{
+    display:block; width:100%; border:0; border-radius:16px;
+    padding:18px 20px; font-size:17.5px; font-weight:600; font-family:inherit;
+    background:var(--clay); color:var(--clay-ink);
+    cursor:pointer; letter-spacing:-.01em;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{
+    background:transparent; color:var(--ink); border:1px solid var(--line);
+    font-weight:500; font-size:16px; padding:15px 20px;
+  }
+  .btn:disabled{opacity:.45}
+
+  .last{
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:18px 18px 14px; margin:22px 0 0; box-shadow:var(--shadow);
+  }
+  .last .lk{font-size:12px; letter-spacing:.08em; color:var(--ink2)}
+  .last .ln{font-family:Hahmlet, serif; font-size:22px; margin:4px 0 12px}
+  .last button{
+    background:none; border:0; padding:0; color:var(--clay);
+    font-family:inherit; font-size:15.5px; font-weight:600; cursor:pointer;
+  }
+  .tiny{font-size:13px; color:var(--ink2); margin-top:20px; line-height:1.6}
+
+  /* ── 문항 ───────────────────────────── */
+  .qbar{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px}
+  .qbar .back{
+    background:none; border:0; color:var(--ink2); font-family:inherit;
+    font-size:15px; padding:6px 2px; cursor:pointer;
+  }
+  .qbar .back[hidden]{visibility:hidden; display:inline-block}
+  .qbar .prog{font-size:13px; letter-spacing:.08em; color:var(--ink2); font-variant-numeric:tabular-nums}
+  .track{height:3px; background:var(--line); border-radius:2px; overflow:hidden; margin-bottom:30px}
+  .track i{display:block; height:100%; width:0; background:var(--clay); transition:width .25s ease}
+  #qtext{font-size:25px; line-height:1.44; margin-bottom:24px; min-height:2.9em}
+  #opts{display:flex; flex-direction:column; gap:10px}
+  .opt{
+    display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left;
+    background:var(--card); color:var(--ink);
+    border:1px solid var(--line); border-radius:15px;
+    padding:16px 16px; font-family:inherit; font-size:16.5px; line-height:1.5;
+    cursor:pointer; transition:border-color .15s ease, background .15s ease;
+  }
+  .opt .dot{
+    flex:0 0 18px; width:18px; height:18px; margin-top:3px; border-radius:50%;
+    border:1.5px solid var(--line); background:transparent;
+  }
+  .opt.sel{border-color:var(--clay); background:var(--clay-soft)}
+  .opt.sel .dot{border-color:var(--clay); background:var(--clay); box-shadow:inset 0 0 0 3px var(--card)}
+  /* 다중 선택 문항은 점을 네모로 그려 체크박스처럼 보이게 한다 */
+  .opt.multi .dot{border-radius:4px}
+  #qhint{font-size:14px; color:var(--ink2); margin:-14px 0 18px; line-height:1.5}
+  #qhint[hidden]{display:none}
+  .qnotice{font-size:13.5px; color:var(--clay); margin:14px 0 0; line-height:1.55}
+  .qnotice[hidden]{display:none}
+  #nextbtn{margin-top:16px}
+  #nextbtn[hidden]{display:none}
+
+  /* ── 결과 ───────────────────────────── */
+  #pname{font-size:35px; line-height:1.3; margin-bottom:6px}
+  #pident{color:var(--clay); font-size:16px; font-weight:600; margin-bottom:16px}
+  #plead{font-size:16.5px; color:var(--ink); line-height:1.75}
+  .sect{margin-top:34px}
+  .sect > h3{font-size:19px; margin-bottom:6px}
+  .sect > .sub{font-size:14.5px; color:var(--ink2); margin-bottom:16px; line-height:1.6}
+
+  #aff{display:flex; flex-direction:column; gap:9px; margin-top:14px}
+  .aff-row{display:grid; grid-template-columns:84px 1fr 42px; align-items:center; gap:10px}
+  .aff-row .n{font-size:14px; color:var(--ink2)}
+  .aff-row .b{height:6px; background:var(--card-2); border:1px solid var(--line); border-radius:4px; overflow:hidden}
+  .aff-row .b i{display:block; height:100%; background:var(--line); width:0; transition:width .5s ease}
+  .aff-row.me .n{color:var(--ink); font-weight:600}
+  .aff-row.me .b i{background:var(--clay)}
+  .aff-row .v{font-size:13px; color:var(--ink2); text-align:right; font-variant-numeric:tabular-nums}
+  .together{font-size:14px; color:var(--ink2); margin-top:12px}
+
+  .rec{
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:18px; margin-bottom:12px; box-shadow:var(--shadow);
+  }
+  .rec.first{border-color:var(--clay); background:var(--card)}
+  .rec-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px}
+  .rec-badge{
+    font-size:11.5px; letter-spacing:.06em; color:var(--clay);
+    border:1px solid var(--clay); border-radius:999px; padding:2px 9px; font-weight:600;
+  }
+  .rec-len{font-size:12.5px; color:var(--ink2); font-variant-numeric:tabular-nums}
+  .rec-title{font-family:Hahmlet, serif; font-size:18.5px; line-height:1.45; margin-bottom:3px}
+  .rec.first .rec-title{font-size:20px}
+  .rec-ch{font-size:13px; color:var(--ink2); margin-bottom:10px}
+  .rec-why{font-size:14.5px; color:var(--ink2); line-height:1.66; margin-bottom:14px}
+  .go{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    text-decoration:none; background:var(--clay); color:var(--clay-ink);
+    border-radius:13px; padding:14px 16px; font-size:15.5px; font-weight:600;
+  }
+  .rec.first .go{background:var(--clay)}
+  .go .at{font-size:13px; font-weight:500; opacity:.85; font-variant-numeric:tabular-nums}
+  .go .at[hidden]{display:none}
+
+  .box{
+    border-radius:16px; padding:16px 18px; margin-top:16px;
+    border:1px solid var(--line); background:var(--card);
+  }
+  .box b{display:block; font-size:13px; letter-spacing:.06em; color:var(--ink2); font-weight:600; margin-bottom:6px}
+  .box p{font-size:14.5px; color:var(--ink2); line-height:1.7}
+  .box.avoid{background:var(--card-2)}
+
+  /* 7일 계획: 같은 영상 카드를 더 작게 쓴다 */
+  .rec.day{padding:13px 14px 13px; border-radius:14px; margin-bottom:9px}
+  .rec.day .rec-top{margin-bottom:5px}
+  .rec.day .rec-title{font-family:Pretendard, sans-serif; font-size:15.5px; font-weight:600; line-height:1.45; margin-bottom:2px}
+  .rec.day .rec-ch{font-size:12.5px; margin-bottom:7px}
+  .rec.day .rec-why{font-size:13.8px; margin-bottom:10px}
+  .rec.day .go{padding:11px 13px; font-size:14.5px; border-radius:11px}
+  .rec.day .rec-badge{color:var(--moss); border-color:var(--moss)}
+  .rec.day .day-fit{font-size:13px; color:var(--moss); line-height:1.55; margin:-5px 0 10px}
+  .fitbox{margin:0 0 16px}
+  .fitbox p{font-size:14px; color:var(--ink2); line-height:1.65; margin-top:5px}
+
+  .foot{margin-top:30px; display:flex; flex-direction:column; gap:10px}
+  .credit{
+    text-align:center; font-size:12.5px; letter-spacing:.14em; color:var(--ink2); padding:8px 0;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">숨결<small id="brandsub">명상 진단</small></div>
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="15" fill="none" stroke="var(--clay)" stroke-width="1.2" opacity=".55"/>
+      <path d="M20 5 A15 15 0 0 1 35 20" fill="none" stroke="var(--clay)" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="20" cy="20" r="3.4" fill="var(--clay)"/>
+    </svg>
+  </header>
+
+  <!-- 시작 -->
+  <section id="start" class="screen on">
+    <p class="kicker" id="skicker"></p>
+    <h1 id="stitle"></h1>
+    <p class="lead" id="slead"></p>
+    <div class="meta" id="smeta"></div>
+
+    <button class="btn" id="startbtn"></button>
+
+    <div class="last" id="lastcard" hidden>
+      <p class="lk" id="lklabel"></p>
+      <p class="ln" id="lname"></p>
+      <button id="viewlast"></button>
+    </div>
+
+    <p class="tiny" id="snote"></p>
+  </section>
+
+  <!-- 문항 -->
+  <section id="quiz" class="screen">
+    <div class="qbar">
+      <button class="back" id="backbtn">←</button>
+      <span class="prog" id="prog"></span>
+    </div>
+    <div class="track"><i id="bar"></i></div>
+    <h2 id="qtext"></h2>
+    <p id="qhint" hidden></p>
+    <div id="opts"></div>
+    <p class="qnotice" id="qnotice" hidden></p>
+    <button class="btn" id="nextbtn" hidden></button>
+  </section>
+
+  <!-- 결과 -->
+  <section id="result" class="screen">
+    <p class="kicker" id="rkicker"></p>
+    <h1 id="pname"></h1>
+    <p id="pident"></p>
+    <p id="plead"></p>
+
+    <div class="sect">
+      <h3 id="afftitle"></h3>
+      <div id="aff"></div>
+      <p class="together" id="together"></p>
+    </div>
+
+    <div class="sect">
+      <h3 id="rectitle"></h3>
+      <p class="sub" id="reclead"></p>
+      <div id="recs"></div>
+    </div>
+
+    <div class="sect">
+      <h3 id="plantitle"></h3>
+      <p class="sub" id="planlead"></p>
+      <div class="box fitbox" id="planfit">
+        <b id="planfittitle"></b>
+        <div id="planfitlines"></div>
+      </div>
+      <div id="plan"></div>
+    </div>
+
+    <div class="box avoid">
+      <b id="avoidtitle"></b>
+      <p id="avoidtext"></p>
+    </div>
+
+    <div class="box">
+      <b id="notetitle"></b>
+      <p id="notetext"></p>
+    </div>
+
+    <div class="foot">
+      <button class="btn ghost" id="againbtn"></button>
+      <p class="credit">숨결 · OWN YOUR CALM</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- 추천 영상: 주소는 모두 여기에 그대로 적혀 있습니다(스크립트가 만들지 않음).
+     카드 문구는 locales/ko.js 에서 data-video 키로 찾아 채웁니다. -->
+<div id="pool" hidden>
+  <article class="rec" data-video="v_sleep_scan">
+    <div class="rec-top"><span class="rec-badge"></span><span class="rec-len"></span></div>
+    <h4 class="rec-title"></h4>
+    <p class="rec-ch"></p>
+    <p class="rec-why"></p>
+    <a class="go" href="https://youtu.be/loSMEMzh7hI?t=165" target="_blank" rel="noopener noreferrer"><span class="lb"></span><span class="at"></span></a>
+  </article>
+  <article class="rec" data-video="v_stone">
+    <div class="rec-top"><span class="rec-badge"></span><span class="rec-len"></span></div>
+    <h4 class="rec-title"></h4>
+    <p class="rec-ch"></p>
+    <p class="rec-why"></p>
+    <a class="go" href="https://youtu.be/SPPXkmENAG4" target="_blank" rel="noopener noreferrer"><span class="lb"></span><span class="at"></span></a>
+  </article>
+  <article class="rec" data-video="v_rest5">
+    <div class="rec-top"><span class="rec-badge"></span><span class="rec-len"></span></div>
+    <h4 class="rec-title"></h4>
+    <p class="rec-ch"></p>
+    <p class="rec-why"></p>
+    <a class="go" href="https://youtu.be/w702M3-_ADQ" target="_blank" rel="noopener noreferrer"><span class="lb"></span><span class="at"></span></a>
+  </article>
+  <article class="rec" data-video="v_mbsr">
+    <div class="rec-top"><span class="rec-badge"></span><span class="rec-len"></span></div>
+    <h4 class="rec-title"></h4>
+    <p class="rec-ch"></p>
+    <p class="rec-why"></p>
+    <a class="go" href="https://youtu.be/H8DIbAhJ8fg" target="_blank" rel="noopener noreferrer"><span class="lb"></span><span class="at"></span></a>
+  </article>
+  <article class="rec" data-video="v_belly">
+    <div class="rec-top"><span class="rec-badge"></span><span class="rec-len"></span></div>
+    <h4 class="rec-title"></h4>
+    <p class="rec-ch"></p>
+    <p class="rec-why"></p>
+    <a class="go" href="https://youtu.be/5KcEmH3uT1s?t=110" target="_blank" rel="noopener noreferrer"><span class="lb"></span><span class="at"></span></a>
+  </article>
+  <article class="rec" data-video="v_ebs">
+    <div class="rec-top"><span class="rec-badge"></span><span class="rec-len"></span></div>
+    <h4 class="rec-title"></h4>
+    <p class="rec-ch"></p>
+    <p class="rec-why"></p>
+    <a class="go" href="https://youtu.be/9aDbugZ3vQg" target="_blank" rel="noopener noreferrer"><span class="lb"></span><span class="at"></span></a>
+  </article>
+  <article class="rec" data-video="v_walk_park">
+    <div class="rec-top"><span class="rec-badge"></span><span class="rec-len"></span></div>
+    <h4 class="rec-title"></h4>
+    <p class="rec-ch"></p>
+    <p class="rec-why"></p>
+    <a class="go" href="https://youtu.be/E_sX6uLysMs" target="_blank" rel="noopener noreferrer"><span class="lb"></span><span class="at"></span></a>
+  </article>
+  <article class="rec" data-video="v_metta_long">
+    <div class="rec-top"><span class="rec-badge"></span><span class="rec-len"></span></div>
+    <h4 class="rec-title"></h4>
+    <p class="rec-ch"></p>
+    <p class="rec-why"></p>
+    <a class="go" href="https://youtu.be/GcBF9Ru5Q-U" target="_blank" rel="noopener noreferrer"><span class="lb"></span><span class="at"></span></a>
+  </article>
+  <article class="rec" data-video="v_metta_short">
+    <div class="rec-top"><span class="rec-badge"></span><span class="rec-len"></span></div>
+    <h4 class="rec-title"></h4>
+    <p class="rec-ch"></p>
+    <p class="rec-why"></p>
+    <a class="go" href="https://youtu.be/pv3JE77C75o" target="_blank" rel="noopener noreferrer"><span class="lb"></span><span class="at"></span></a>
+  </article>
+  <article class="rec" data-video="v_five">
+    <div class="rec-top"><span class="rec-badge"></span><span class="rec-len"></span></div>
+    <h4 class="rec-title"></h4>
+    <p class="rec-ch"></p>
+    <p class="rec-why"></p>
+    <a class="go" href="https://youtu.be/TGoAN5L_oPI" target="_blank" rel="noopener noreferrer"><span class="lb"></span><span class="at"></span></a>
+  </article>
+  <article class="rec" data-video="v_walk_doc">
+    <div class="rec-top"><span class="rec-badge"></span><span class="rec-len"></span></div>
+    <h4 class="rec-title"></h4>
+    <p class="rec-ch"></p>
+    <p class="rec-why"></p>
+    <a class="go" href="https://youtu.be/sH1pRE8Voiw?t=110" target="_blank" rel="noopener noreferrer"><span class="lb"></span><span class="at"></span></a>
+  </article>
+</div>
+
+<script src="locales/ko.js"></script>
+<!-- 영어판을 붙일 때: <script src="locales/en.js"></script> 를 여기에 한 줄 추가 -->
+<script src="scoring.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ── 로케일 선택 ───────────────────────────── */
+  function pickLocale() {
+    var want = (navigator.language || "ko").slice(0, 2).toLowerCase();
+    return window.LOCALES[want] ? want : "ko";
+  }
+  var LOCALE = pickLocale();
+  var T = window.LOCALES[LOCALE] || window.LOCALES.ko;
+  var S = window.SCORING;
+  var U = T.ui;
+  var QS = T.questions;
+
+  function t(str, map) {
+    var out = str;
+    Object.keys(map).forEach(function (k) {
+      out = out.split("{" + k + "}").join(map[k]);
+    });
+    return out;
+  }
+
+  /* ── 저장 키 ───────────────────────────────── */
+  var K_ANSWER = "sb_answer_";   // 문항별 하나씩. 다중 문항은 JSON 배열 문자열로 저장한다
+  var K_RESULT = "sb_result";
+  var K_IDX = "sb_idx";
+
+  var MAX_PICK = 2;              // 다중 문항에서 고를 수 있는 최대 개수 (scoring.js 와 같은 값)
+
+  var answers = {};              // 문항 id → 저장된 원문. 단일 "q1_4" · 다중 '["q2_1","q2_3"]'
+  var idx = 0;
+  var backMode = false;          // '←'로 되돌아온 뒤에는 순서대로(idx+1) 진행한다
+  var advanceTimer = null;       // 보기 선택 뒤 자동 이동 예약. 뒤로 가기·화면 이동 때 취소한다
+
+  QS.forEach(function (q) {
+    var v = null;
+    try { v = localStorage.getItem(K_ANSWER + q.id); } catch (e) {}
+    if (v) answers[q.id] = v;
+  });
+  try {
+    idx = Math.min(parseInt(sessionStorage.getItem(K_IDX) || "0", 10) || 0, QS.length - 1);
+  } catch (e) { idx = 0; }
+
+  /* 지금 이 문항에서 고른 보기 id 배열. 예전에 문자열 하나로 저장한 값도 배열로 읽는다. */
+  function picksOf(q) {
+    return S.picks(q, answers);
+  }
+  function isAnsweredQ(q) {
+    return picksOf(q).length > 0;
+  }
+  function answeredCount() {
+    return QS.filter(function (q) { return isAnsweredQ(q); }).length;
+  }
+  function allAnswered() {
+    return answeredCount() === QS.length;
+  }
+  /* start 이후(포함)에서 아직 답하지 않은 첫 문항. 없으면 -1 */
+  function firstUnanswered(start) {
+    for (var i = Math.max(0, start); i < QS.length; i++) {
+      if (!isAnsweredQ(QS[i])) return i;
+    }
+    return -1;
+  }
+  function qById(id) {
+    var out = null;
+    QS.forEach(function (q) { if (q.id === id) out = q; });
+    return out;
+  }
+  function saveAnswer(qid, value) {
+    answers[qid] = value;
+    try { localStorage.setItem(K_ANSWER + qid, value); } catch (e) {}
+  }
+  function persistIdx() {
+    try { sessionStorage.setItem(K_IDX, String(idx)); } catch (e) {}
+  }
+  function clearAdvance() {
+    if (advanceTimer !== null) {
+      window.clearTimeout(advanceTimer);
+      advanceTimer = null;
+    }
+  }
+  function clearAll() {
+    clearAdvance();
+    backMode = false;
+    answers = {};
+    QS.forEach(function (q) {
+      try { localStorage.removeItem(K_ANSWER + q.id); } catch (e) {}
+    });
+    try {
+      localStorage.removeItem(K_RESULT);
+      sessionStorage.removeItem(K_IDX);
+    } catch (e) {}
+    idx = 0;
+  }
+  function savedResult() {
+    try {
+      var raw = localStorage.getItem(K_RESULT);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  /* ── 화면 전환 ─────────────────────────────── */
+  var screens = {
+    start: document.getElementById("start"),
+    quiz: document.getElementById("quiz"),
+    result: document.getElementById("result")
+  };
+  function show(name) {
+    clearAdvance();
+    Object.keys(screens).forEach(function (k) {
+      screens[k].classList.toggle("on", k === name);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  /* ── 시작 화면 ─────────────────────────────── */
+  var startbtn = document.getElementById("startbtn");
+  var lastcard = document.getElementById("lastcard");
+
+  function renderStart() {
+    document.getElementById("skicker").textContent = U.startKicker;
+    document.getElementById("stitle").textContent = U.startTitle;
+    document.getElementById("slead").textContent = U.startLead;
+    document.getElementById("snote").textContent = U.note;
+
+    var meta = document.getElementById("smeta");
+    meta.innerHTML = "";
+    U.startMeta.split(" · ").forEach(function (part, i) {
+      if (i) {
+        var dot = document.createElement("i");
+        meta.appendChild(dot);
+      }
+      var s = document.createElement("span");
+      s.textContent = part;
+      meta.appendChild(s);
+    });
+
+    var n = answeredCount();
+    var done = savedResult();
+    if (n === QS.length) {
+      startbtn.textContent = U.again;
+      if (done) {
+        lastcard.hidden = false;
+        document.getElementById("lklabel").textContent = U.lastLabel;
+        document.getElementById("lname").textContent =
+          T.personas[S.personaKey(done.p)].name;
+        document.getElementById("viewlast").textContent = U.viewLastBtn;
+      } else {
+        lastcard.hidden = true;
+      }
+    } else {
+      lastcard.hidden = true;
+      startbtn.textContent = n > 0 ? U.resumeBtn + " (" + n + "/" + QS.length + ")" : U.startBtn;
+    }
+    show("start");
+  }
+
+  startbtn.addEventListener("click", function () {
+    var n = answeredCount();
+    if (n === QS.length) {
+      clearAll();
+      renderStart();
+      idx = 0;
+      renderQuestion();
+      show("quiz");
+      return;
+    }
+    backMode = false;
+    if (n === 0) {
+      idx = 0;
+    } else {
+      idx = Math.min(idx, QS.length - 1);
+      if (isAnsweredQ(QS[idx])) {
+        /* 이어서: 지금 자리가 이미 답한 문항이면 아직 안 푼 첫 문항으로 */
+        var open = firstUnanswered(0);
+        if (open >= 0) idx = open;
+      }
+    }
+    renderQuestion();
+    show("quiz");
+  });
+
+  document.getElementById("viewlast").addEventListener("click", function () {
+    renderResult(S.score(answers, QS));
+  });
+
+  /* ── 문항 화면 ─────────────────────────────── */
+  var qtext = document.getElementById("qtext");
+  var qhint = document.getElementById("qhint");
+  var qnotice = document.getElementById("qnotice");
+  var opts = document.getElementById("opts");
+  var nextbtn = document.getElementById("nextbtn");
+  var prog = document.getElementById("prog");
+  var bar = document.getElementById("bar");
+  var backbtn = document.getElementById("backbtn");
+
+  function renderQuestion() {
+    clearAdvance();
+    var q = QS[idx];
+    var multi = S.isMulti(q);
+    var picked = picksOf(q);
+
+    qtext.textContent = q.text;
+    qhint.hidden = !multi;
+    if (multi) qhint.textContent = U.multiHint;
+    qnotice.hidden = true;
+    qnotice.textContent = "";
+    prog.textContent = t(U.progress, { n: idx + 1, total: QS.length });
+    bar.style.width = ((idx + 1) / QS.length) * 100 + "%";
+    backbtn.hidden = idx === 0;
+
+    opts.innerHTML = "";
+    q.options.forEach(function (o) {
+      var b = document.createElement("button");
+      var on = picked.indexOf(o.id) >= 0;
+      b.className = "opt" + (multi ? " multi" : "") + (on ? " sel" : "");
+      b.type = "button";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      var dot = document.createElement("span");
+      dot.className = "dot";
+      var txt = document.createElement("span");
+      txt.className = "txt";
+      txt.textContent = o.text;
+      b.appendChild(dot);
+      b.appendChild(txt);
+      b.addEventListener("click", function () {
+        onPick(q, o);
+      });
+      opts.appendChild(b);
+    });
+    renderNext();
+  }
+
+  /* 선택 표시만 다시 그린다(화면을 새로 그리지 않아 스크롤이 튀지 않는다). */
+  function repaint() {
+    var q = QS[idx];
+    var picked = picksOf(q);
+    Array.prototype.forEach.call(opts.children, function (c, i) {
+      var on = picked.indexOf(q.options[i].id) >= 0;
+      c.classList.toggle("sel", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    renderNext();
+  }
+
+  /* '다음' 버튼: 다중 문항에는 항상, 단일 문항에는 이미 답한 문항을 다시 열었을 때만 보인다. */
+  function renderNext() {
+    var q = QS[idx];
+    var answered = isAnsweredQ(q);
+    var showBtn = S.isMulti(q) || answered;
+    nextbtn.hidden = !showBtn;
+    if (!showBtn) return;
+    nextbtn.textContent = U.next;
+    nextbtn.disabled = !answered;
+  }
+
+  function notice(text) {
+    qnotice.textContent = text;
+    qnotice.hidden = !text;
+  }
+
+  function isExclusive(q, oid) {
+    for (var i = 0; i < q.options.length; i++) {
+      if (q.options[i].id === oid) return !!q.options[i].exclusive;
+    }
+    return false;
+  }
+
+  function onPick(q, o) {
+    /* 단일 선택: 하나 고르면 0.17초 뒤 다음 문항으로 넘어간다. */
+    if (!S.isMulti(q)) {
+      clearAdvance();
+      saveAnswer(q.id, o.id);
+      repaint();
+      persistIdx();
+      advanceTimer = window.setTimeout(function () {
+        advanceTimer = null;
+        goForward();
+      }, 170);
+      return;
+    }
+
+    /* 다중 선택(최대 2개): 누를 때마다 켜고 끈다. */
+    var cur = picksOf(q);
+    var has = cur.indexOf(o.id) >= 0;
+    var msg = "";
+
+    if (has) {
+      cur = cur.filter(function (x) { return x !== o.id; });
+    } else if (o.exclusive) {
+      /* 배타 보기('딱히 없어요'): 이것만 남기고 다른 선택은 푼다. */
+      if (cur.length) msg = U.exclusiveNotice;
+      cur = [o.id];
+    } else {
+      if (cur.some(function (x) { return isExclusive(q, x); })) {
+        cur = [];
+        msg = U.exclusiveNotice;
+      }
+      if (cur.length >= MAX_PICK) {
+        cur.shift();          // 가장 먼저 고른 것을 풀고 새로 고른 것을 넣는다
+        msg = U.multiSwap;
+      }
+      cur.push(o.id);
+    }
+
+    saveAnswer(q.id, JSON.stringify(cur));
+    repaint();
+    notice(msg);
+    persistIdx();
+  }
+
+  /* 다음 문항으로. 처음부터 풀 때는 아직 안 푼 문항으로, 뒤로 와서 고친 뒤에는 순서대로 간다. */
+  function goForward() {
+    clearAdvance();
+    if (allAnswered()) { finish(); return; }
+    var next = -1;
+    if (backMode) {
+      next = idx + 1;
+      if (next >= QS.length) next = firstUnanswered(0);
+    } else {
+      next = firstUnanswered(idx + 1);
+      if (next < 0) next = firstUnanswered(0);
+    }
+    if (next < 0) { finish(); return; }
+    idx = next;
+    persistIdx();
+    renderQuestion();
+  }
+
+  backbtn.addEventListener("click", function () {
+    clearAdvance();          // 예약된 자동 이동을 반드시 취소한다(뒤로 간 직후 되돌아가는 버그의 원인)
+    if (idx <= 0) return;
+    backMode = true;         // 이후 앞으로는 순서대로
+    idx--;
+    persistIdx();
+    renderQuestion();
+  });
+
+  nextbtn.addEventListener("click", function () {
+    clearAdvance();
+    if (!isAnsweredQ(QS[idx])) return;
+    goForward();
+  });
+
+  /* ── 결과 ─────────────────────────────────── */
+  function finish() {
+    var r = S.score(answers, QS);
+    try {
+      localStorage.setItem(K_RESULT, JSON.stringify({ p: r.winner, at: Date.now() }));
+    } catch (e) {}
+    renderResult(r);
+  }
+
+  function renderResult(r) {
+    var persona = T.personas[S.personaKey(r.winner)];
+
+    document.getElementById("rkicker").textContent = U.resultKicker;
+    document.getElementById("pname").textContent = persona.name;
+    document.getElementById("pident").textContent = persona.identity;
+    document.getElementById("plead").textContent = persona.lead;
+
+    document.getElementById("afftitle").textContent = U.affinityTitle;
+    var aff = document.getElementById("aff");
+    aff.innerHTML = "";
+    r.order.forEach(function (p) {
+      var key = S.personaKey(p);
+      var row = document.createElement("div");
+      row.className = "aff-row" + (p === r.winner ? " me" : "");
+      var n = document.createElement("span");
+      n.className = "n";
+      n.textContent = T.personas[key].name;
+      var b = document.createElement("span");
+      b.className = "b";
+      var i = document.createElement("i");
+      i.style.width = r.pct[p] + "%";
+      b.appendChild(i);
+      var v = document.createElement("span");
+      v.className = "v";
+      v.textContent = r.pct[p] + "%";
+      row.appendChild(n);
+      row.appendChild(b);
+      row.appendChild(v);
+      aff.appendChild(row);
+    });
+    document.getElementById("together").textContent = t(U.together, {
+      name: T.personas[S.personaKey(r.second)].name
+    });
+
+    document.getElementById("rectitle").textContent = U.recTitle;
+    document.getElementById("reclead").textContent = U.recLead + " " + U.adNote;
+
+    var recs = document.getElementById("recs");
+    recs.innerHTML = "";
+    var pool = document.getElementById("pool");
+    var recMode = postureMode();
+    S.recsFor(r.winner, recMode).forEach(function (vk, i) {
+      var node = pool.querySelector('[data-video="' + vk + '"]');
+      if (!node) return;
+      var clip = node.cloneNode(true);
+      var meta = S.videoMeta(vk);
+      var info = T.videos[vk];
+      clip.querySelector(".rec-title").textContent = info.title;
+      clip.querySelector(".rec-ch").textContent = info.channel;
+      clip.querySelector(".rec-why").textContent = info.why;
+      clip.querySelector(".rec-len").textContent = t(U.lengthLabel, { dur: meta.dur });
+      clip.querySelector(".rec-badge").textContent =
+        i === 0 ? U.firstLabel : t(U.rankLabel, { n: i + 1 });
+      clip.querySelector(".lb").textContent = U.listen;
+      var at = clip.querySelector(".at");
+      if (meta.start) {
+        at.textContent = t(U.fromAt, { time: meta.start });
+      } else {
+        at.hidden = true;
+      }
+      if (i === 0) clip.classList.add("first");
+      recs.appendChild(clip);
+    });
+
+    renderPlan(r);
+
+    document.getElementById("avoidtitle").textContent = U.avoidTitle;
+    document.getElementById("avoidtext").textContent = persona.avoid;
+    document.getElementById("notetitle").textContent = U.noteTitle;
+    document.getElementById("notetext").textContent = U.note;
+    document.getElementById("againbtn").textContent = U.again;
+
+    show("result");
+  }
+
+  /* ── 7일 계획 ─────────────────────────────────
+   * 계획 문장은 locales 의 plan.plans[페르소나].days 에 있고, 여기서는
+   * 답한 시간(q5)·자세(q10)에 맞는 안내를 위에 붙이고, 영상 길이를 q4(쓸 수 있는 시간)와
+   * 비교해 하루 카드마다 "오늘은 앞 10분만" 같은 한 줄을 붙인다.
+   * 자세(q10)는 영상 선택에도 쓴다: 걷기 영상은 '걸으면서·이동 중'에서만 쓰고(planData.walk),
+   * 누워서·앉아서 답에서는 S.planFor 가 걷기 영상을 거르고 planData.fill 로 그 날을 채운다. */
+  var LEN_LIMIT = {          // q4 보기별 [쓸 수 있는 최대 분, 안내할 분량]
+    q4_1: [5, 5],
+    q4_2: [15, 10],
+    q4_3: [30, 20],
+    q4_4: [0, 0]             // 0 = 제한 없음
+  };
+
+  function firstPick(qid) {
+    var q = qById(qid);
+    if (!q) return null;
+    var p = S.picks(q, answers);
+    return p.length ? p[0] : null;
+  }
+
+  /* q10 답 → 자세(lie · sit · walk). 답이 없으면 null. */
+  function postureMode() {
+    var p = firstPick("q10");
+    return p ? S.postureMode(p) : null;
+  }
+
+  /* "2:00:47" · "13:15" · "3:57" → 분 */
+  function durMinutes(dur) {
+    if (!dur) return 0;
+    var p = String(dur).split(":").map(function (x) { return parseInt(x, 10) || 0; });
+    if (p.length >= 3) return p[0] + p[1] / 60 + p[2] / 3600;
+    if (p.length === 2) return p[0] + p[1] / 60;
+    return p[0] || 0;
+  }
+
+  /* 영상이 q4(쓸 수 있는 시간)보다 길 때만 "오늘은 앞 10분만"을 붙인다. 짧으면 아무 말도 하지 않는다. */
+  function dayFitText(dur) {
+    var rule = LEN_LIMIT[firstPick("q4")];
+    if (!rule || !rule[0]) return "";
+    if (durMinutes(dur) <= rule[0]) return "";
+    return t(T.plan.fit.cut, { n: rule[1] });
+  }
+
+  function renderPlan(r) {
+    var planData = T.plan.plans[S.personaKey(r.winner)];
+    var mode = postureMode();
+    var box = document.getElementById("plan");
+    box.innerHTML = "";
+
+    var lead = (mode === "walk" && planData.walkLead) ? planData.walkLead : planData.lead;
+    document.getElementById("plantitle").textContent = T.plan.title;
+    document.getElementById("planlead").textContent = lead + " " + T.plan.sub;
+
+    /* 오늘 답한 조건: 하루 길이·시간대·자세 */
+    var lines = [];
+    var lenPick = firstPick("q4");
+    var tPick = firstPick("q5");
+    var pPick = firstPick("q10");
+    if (lenPick && T.plan.lenSum[lenPick]) lines.push(T.plan.lenSum[lenPick]);
+    if (tPick && T.plan.time[tPick]) lines.push(T.plan.time[tPick]);
+    if (pPick && T.plan.pose[pPick]) lines.push(T.plan.pose[pPick]);
+    var fitBox = document.getElementById("planfit");
+    var fitLines = document.getElementById("planfitlines");
+    document.getElementById("planfittitle").textContent = T.plan.fitTitle;
+    fitLines.innerHTML = "";
+    fitBox.hidden = lines.length === 0;
+    lines.forEach(function (line) {
+      var p = document.createElement("p");
+      p.textContent = line;
+      fitLines.appendChild(p);
+    });
+
+    var pool = document.getElementById("pool");
+    S.planFor(planData, mode).forEach(function (day, i) {
+      var node = pool.querySelector('[data-video="' + day.video + '"]');
+      var info = T.videos[day.video];
+      if (!node || !info) return;
+      var clip = node.cloneNode(true);
+      var meta = S.videoMeta(day.video);
+      clip.className = "rec day";
+      clip.querySelector(".rec-title").textContent = info.title;
+      clip.querySelector(".rec-ch").textContent = info.channel;
+      clip.querySelector(".rec-why").textContent = day.why || info.why;
+      clip.querySelector(".rec-len").textContent = t(U.lengthLabel, { dur: meta.dur });
+      clip.querySelector(".rec-badge").textContent = t(T.plan.day, { n: i + 1 });
+      clip.querySelector(".lb").textContent = U.listen;
+      var at = clip.querySelector(".at");
+      if (meta.start) {
+        at.textContent = t(U.fromAt, { time: meta.start });
+      } else {
+        at.hidden = true;
+      }
+
+      var whyEl = clip.querySelector(".rec-why");
+      var fitText = dayFitText(meta.dur);
+      if (fitText) {
+        var fitEl = document.createElement("p");
+        fitEl.className = "day-fit";
+        fitEl.textContent = fitText;
+        whyEl.parentNode.insertBefore(fitEl, whyEl.nextSibling);
+      }
+
+      box.appendChild(clip);
+    });
+  }
+
+  document.getElementById("againbtn").addEventListener("click", function () {
+    clearAll();
+    renderStart();
+  });
+
+  /* ── 첫 화면 ───────────────────────────────── */
+  document.getElementById("brandsub").textContent = U.brandSub;
+  renderStart();
+})();
+</script>
+</body>
+</html>
