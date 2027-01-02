@@ -21,12 +21,38 @@ window.LOCALES.en = {
     docDesc:
       "15 questions about your sleep, body and mind today, plus three meditations and a 7-day plan picked to fit you.",
     startKicker: "Meditation check-in · 15 questions",
-    startTitle: "Find the meditation that fits you",
+    startTitle: "If your body rested, but your mind didn't",
     startLead:
-      "For days when burnout, sleep or anxiety wear you down: 15 questions about how your sleep, body and mind are today, and three meditations picked to fit. There are no right answers — just choose what is true for you today.",
+      "You don't have to force positivity. Find the right 3-minute calm for where you are right now.",
     startMeta: "About 3 minutes · Plays right away on YouTube",
-    startBtn: "Start the check-in",
+    startBtn: "Start the 3-minute check-in →",
     resumeBtn: "Continue",
+    chipLabel: "Pick the moments that sound like you lately",
+    chipCount: "{n} / 6",
+    chipsFeedback: "You picked the moments that sound like you right now",
+    chips: [
+      "Off work, but my head is still on the clock",
+      "I rest all weekend and Monday still feels heavy",
+      "The moment I put my phone down, worries fill the space",
+      "So many people to look after, and I come last",
+      "I snap at someone close, then regret it",
+      "At bedtime, something I said today keeps replaying"
+    ],
+    flowKicker: "Breath · Shoulders · Head · Mind",
+    flowTitle: "What happens after three minutes",
+    flow: [
+      { key: "Breath", text: "Your breath lengthens on its own" },
+      { key: "Shoulders", text: "Shoulders that were up begin to drop" },
+      { key: "Head", text: "The noise in your head quiets, one sound at a time" },
+      { key: "Mind", text: "A small calm slowly fills the space" }
+    ],
+    routineKicker: "Three minutes, tonight",
+    routineTitle: "A three-minute ritual for tonight",
+    routine: [
+      { n: "01", title: "Notifications OFF for a moment", desc: "Just three minutes with nothing asking for your attention." },
+      { n: "02", title: "Three warm breaths", desc: "Breathe in through the nose, warm and easy; out a little longer. Three times." },
+      { n: "03", title: "Play the guide that fits you", desc: "One guided meditation, chosen for you, ready to play." }
+    ],
     lastLabel: "Last result",
     viewLastBtn: "See last result",
     progress: "{n} / {total}",
@@ -50,6 +76,13 @@ window.LOCALES.en = {
     note:
       "This result is a guide for choosing a meditation. It is not a medical diagnosis or treatment. If sleep problems or anxiety last a long time, please talk with a professional.",
     again: "Take the check-in again",
+    afterKicker: "After seven days",
+    afterTitle: "Three things that stay after seven days",
+    after: [
+      { mark: "i", title: "My fatigue pattern", desc: "You begin to notice sooner what it is that wears you out." },
+      { mark: "ii", title: "The feel of setting a thought down", desc: "You carry the felt sense that a thought can be set down without being pushed away." },
+      { mark: "iii", title: "A three-minute breathing habit", desc: "Three minutes a day to look after yourself finds a natural place in your routine." }
+    ],
     together: "Also close · {name}",
     promptLink: "Send me this week's plan in chat",
     adNote: "A YouTube ad may play first."

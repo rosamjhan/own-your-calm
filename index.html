@@ -26,6 +26,7 @@
     --clay-ink:#FFF8F1;
     --clay-soft:#EBD8C6;
     --moss:#6B7C60;
+    --sage-soft:#E6EADB;
     --shadow:0 1px 0 rgba(44,36,28,.04), 0 8px 24px rgba(80,60,40,.06);
   }
   @media (prefers-color-scheme: dark){
@@ -40,6 +41,7 @@
       --clay-ink:#221812;
       --clay-soft:#4A352A;
       --moss:#8EA37E;
+      --sage-soft:#2B3629;
       --shadow:0 1px 0 rgba(0,0,0,.2), 0 10px 28px rgba(0,0,0,.35);
     }
   }
@@ -125,11 +127,11 @@
     font-size:12.5px; letter-spacing:.1em; color:var(--moss);
     text-transform:none; margin-bottom:10px; font-weight:600;
   }
-  #start h1{font-size:33px; line-height:1.34; margin-bottom:14px}
-  .lead{color:var(--ink2); font-size:16.5px; line-height:1.72}
+  #start h1{font-size:34px; line-height:1.32; margin-bottom:14px; letter-spacing:-.02em; word-break:keep-all}
+  .lead{color:var(--ink2); font-size:16.5px; line-height:1.72; word-break:keep-all}
   .meta{
     display:flex; gap:10px; align-items:center; flex-wrap:wrap;
-    margin:18px 0 26px; font-size:14px; color:var(--ink2);
+    margin:16px 0 0; font-size:14px; color:var(--ink2);
   }
   .meta span{display:inline-flex; align-items:center; gap:6px}
   .meta i{width:4px;height:4px;border-radius:50%;background:var(--line);display:inline-block}
@@ -157,7 +159,85 @@
     background:none; border:0; padding:0; color:var(--clay);
     font-family:inherit; font-size:15.5px; font-weight:600; cursor:pointer;
   }
-  .tiny{font-size:13px; color:var(--ink2); margin-top:20px; line-height:1.6}
+  .tiny{font-size:13px; color:var(--ink2); margin-top:26px; line-height:1.6}
+
+  /* ── 첫 화면: 공감 칩 (0 / 6) ────────────── */
+  .empathy{margin:24px 0 20px}
+  .empathy-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:11px}
+  .empathy-label{font-size:13.5px; color:var(--ink2); line-height:1.45}
+  .empathy-count{
+    font-family:Hahmlet, serif; font-size:15px; font-weight:600; color:var(--clay);
+    font-variant-numeric:tabular-nums; letter-spacing:.04em; white-space:nowrap;
+  }
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--card); color:var(--ink);
+    border:1px solid var(--line); border-radius:999px;
+    padding:9px 14px 9px 12px; font-family:inherit; font-size:14px; line-height:1.35;
+    letter-spacing:-.01em; text-align:left; cursor:pointer; word-break:keep-all;
+    transition:border-color .18s ease, background .18s ease, transform .12s ease;
+  }
+  .chip .tick{
+    width:14px; height:14px; flex:0 0 14px; border-radius:50%;
+    border:1.3px solid var(--line); position:relative; transition:background .18s ease, border-color .18s ease;
+  }
+  .chip:active{transform:scale(.985)}
+  .chip:focus-visible{outline:2px solid var(--clay); outline-offset:2px}
+  .chip.sel{border-color:var(--moss); background:var(--sage-soft)}
+  .chip.sel .tick{border-color:var(--moss); background:var(--moss)}
+  .chip.sel .tick::after{
+    content:""; position:absolute; left:4px; top:1px; width:3.5px; height:6.5px;
+    border:solid var(--card); border-width:0 1.5px 1.5px 0; transform:rotate(42deg);
+  }
+  .chip-feedback{
+    margin-top:12px; font-size:13.5px; color:var(--moss); font-weight:500; line-height:1.5;
+    animation:fade .25s ease;
+  }
+  .chip-feedback[hidden]{display:none}
+  #startbtn.ready{box-shadow:0 0 0 3px var(--clay-soft)}
+
+  /* ── 첫 화면: 4단계 변화 흐름 ──────────────── */
+  .start-sect{margin-top:40px}
+  .start-sect .kicker{margin-bottom:6px}
+  .start-sect h2{font-size:21px; line-height:1.4; word-break:keep-all}
+  .flow{list-style:none; margin:16px 0 0; padding:0; border-top:1px solid var(--line)}
+  .flow li{
+    display:grid; grid-template-columns:30px 44px 1fr; align-items:baseline; column-gap:8px;
+    padding:13px 2px; border-bottom:1px solid var(--line);
+  }
+  .flow .num{
+    font-family:Hahmlet, serif; font-size:12.5px; letter-spacing:.08em; color:var(--clay);
+    font-variant-numeric:tabular-nums;
+  }
+  .flow .key{font-size:12px; color:var(--moss); font-weight:600; letter-spacing:.06em; white-space:nowrap}
+  .flow .line{font-family:Hahmlet, serif; font-size:17px; line-height:1.5; color:var(--ink); word-break:keep-all}
+  html[lang="en"] .flow li{grid-template-columns:30px 84px 1fr}
+  html[lang="en"] .flow .key{letter-spacing:.02em}
+  html[lang="en"] .flow .line{font-size:16px}
+
+  /* ── 첫 화면: 오늘 밤 3분 루틴 카드 3장 ────── */
+  .routine{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; margin-top:16px}
+  .rcard{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:15px 14px 16px; box-shadow:var(--shadow); min-width:0;
+  }
+  .rcard .n{
+    display:block; font-family:Hahmlet, serif; font-size:12.5px; letter-spacing:.1em;
+    color:var(--clay); margin-bottom:9px;
+  }
+  .rcard .t{
+    font-family:Hahmlet, serif; font-size:15.5px; font-weight:600; line-height:1.42;
+    margin-bottom:7px; word-break:keep-all;
+  }
+  .rcard .d{font-size:12.8px; line-height:1.6; color:var(--ink2); word-break:keep-all}
+  @media (max-width: 520px){
+    .routine{grid-template-columns:1fr; gap:8px}
+    .rcard{display:grid; grid-template-columns:32px minmax(0, 1fr); column-gap:4px; padding:13px 15px}
+    .rcard .n{grid-column:1; grid-row:1 / span 2; margin:2px 0 0}
+    .rcard .t{grid-column:2; margin-bottom:2px}
+    .rcard .d{grid-column:2}
+  }
 
   /* ── 문항 ───────────────────────────── */
   .qbar{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px}
@@ -245,6 +325,19 @@
   .box p{font-size:14.5px; color:var(--ink2); line-height:1.7}
   .box.avoid{background:var(--card-2)}
 
+  /* ── 결과 하단: 7일 뒤 남는 3가지 ──────────── */
+  .sect.after{margin-top:36px; padding-top:2px; border-top:1px solid var(--line)}
+  .sect.after > .kicker{margin-top:20px}
+  .sect.after > h3{font-size:22px; line-height:1.36; margin-bottom:4px; word-break:keep-all}
+  .after-list{list-style:none; margin:12px 0 0; padding:0; border-bottom:1px solid var(--line)}
+  .after-list li{
+    display:grid; grid-template-columns:32px minmax(0, 1fr); column-gap:8px; align-items:baseline;
+    padding:13px 2px; border-top:1px solid var(--line);
+  }
+  .after-list .m{font-family:Hahmlet, serif; font-size:13.5px; color:var(--clay); letter-spacing:.02em}
+  .after-list .t{font-family:Hahmlet, serif; font-size:16.5px; font-weight:600; line-height:1.4; margin-bottom:3px; word-break:keep-all}
+  .after-list .d{font-size:13.8px; line-height:1.62; color:var(--ink2); word-break:keep-all}
+
   /* 7일 계획: 같은 영상 카드를 더 작게 쓴다 */
   .rec.day{padding:13px 14px 13px; border-radius:14px; margin-bottom:9px}
   .rec.day .rec-top{margin-bottom:5px}
@@ -289,12 +382,33 @@
     <p class="lead" id="slead"></p>
     <div class="meta" id="smeta"></div>
 
+    <div class="empathy" id="empathy">
+      <div class="empathy-head">
+        <p class="empathy-label" id="chiplabel"></p>
+        <p class="empathy-count" id="chipcount" aria-live="polite">0 / 6</p>
+      </div>
+      <div class="chips" id="chips" role="group" aria-labelledby="chiplabel"></div>
+      <p class="chip-feedback" id="chipfeedback" aria-live="polite" hidden></p>
+    </div>
+
     <button class="btn" id="startbtn"></button>
 
     <div class="last" id="lastcard" hidden>
       <p class="lk" id="lklabel"></p>
       <p class="ln" id="lname"></p>
       <button id="viewlast"></button>
+    </div>
+
+    <div class="start-sect" id="flowsect">
+      <p class="kicker" id="flowkicker"></p>
+      <h2 id="flowtitle"></h2>
+      <ol class="flow" id="flow"></ol>
+    </div>
+
+    <div class="start-sect" id="routinesect">
+      <p class="kicker" id="routinekicker"></p>
+      <h2 id="routinetitle"></h2>
+      <div class="routine" id="routine"></div>
     </div>
 
     <p class="tiny" id="snote"></p>
@@ -351,6 +465,12 @@
     <div class="box">
       <b id="notetitle"></b>
       <p id="notetext"></p>
+    </div>
+
+    <div class="sect after" id="after">
+      <p class="kicker" id="afterkicker"></p>
+      <h3 id="aftertitle"></h3>
+      <ol class="after-list" id="afterlist"></ol>
     </div>
 
     <div class="foot">
@@ -570,7 +690,129 @@
   var startbtn = document.getElementById("startbtn");
   var lastcard = document.getElementById("lastcard");
 
+  /* ── 공감 칩 (0 / 6) ─────────────────────────
+   * 진단 문항과는 따로 노는 자가 공감용 칩입니다. 고른 개수만 세어 보여 주고
+   * 답으로 저장하지는 않습니다. 고른 상태는 sessionStorage(sb_chips)에만 남깁니다. */
+  var K_CHIPS = "sb_chips";
+  var chipSel = {};
+  try {
+    var savedChips = JSON.parse(sessionStorage.getItem(K_CHIPS) || "[]");
+    if (Array.isArray(savedChips)) {
+      savedChips.forEach(function (i) { if (typeof i === "number") chipSel[i] = true; });
+    }
+  } catch (e) { chipSel = {}; }
+
+  var chipsEl = document.getElementById("chips");
+  var chipCount = document.getElementById("chipcount");
+  var chipFeedback = document.getElementById("chipfeedback");
+
+  function persistChips() {
+    try {
+      var list = [];
+      Object.keys(chipSel).forEach(function (k) { if (chipSel[k]) list.push(parseInt(k, 10)); });
+      sessionStorage.setItem(K_CHIPS, JSON.stringify(list));
+    } catch (e) {}
+  }
+  function clearChips() {
+    chipSel = {};
+    try { sessionStorage.removeItem(K_CHIPS); } catch (e) {}
+  }
+  function updateChipUI() {
+    var n = 0;
+    Array.prototype.forEach.call(chipsEl.children, function (c, i) {
+      var on = !!chipSel[i];
+      if (on) n++;
+      c.classList.toggle("sel", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    chipCount.textContent = t(U.chipCount, { n: n });
+    chipFeedback.textContent = U.chipsFeedback;
+    chipFeedback.hidden = n === 0;
+    startbtn.classList.toggle("ready", n > 0 && answeredCount() < QS.length);
+  }
+  function renderChips() {
+    var list = U.chips || [];
+    Object.keys(chipSel).forEach(function (k) {
+      if (parseInt(k, 10) >= list.length) delete chipSel[k];
+    });
+    document.getElementById("chiplabel").textContent = U.chipLabel;
+    chipsEl.innerHTML = "";
+    list.forEach(function (label, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.setAttribute("aria-pressed", "false");
+      var tick = document.createElement("span");
+      tick.className = "tick";
+      tick.setAttribute("aria-hidden", "true");
+      var txt = document.createElement("span");
+      txt.className = "ctxt";
+      txt.textContent = label;
+      b.appendChild(tick);
+      b.appendChild(txt);
+      b.addEventListener("click", function () {
+        if (chipSel[i]) delete chipSel[i]; else chipSel[i] = true;
+        persistChips();
+        updateChipUI();
+      });
+      chipsEl.appendChild(b);
+    });
+    updateChipUI();
+  }
+
+  /* ── 4단계 변화 흐름 ──────────────────────── */
+  function renderFlow() {
+    document.getElementById("flowkicker").textContent = U.flowKicker;
+    document.getElementById("flowtitle").textContent = U.flowTitle;
+    var ol = document.getElementById("flow");
+    ol.innerHTML = "";
+    (U.flow || []).forEach(function (item, i) {
+      var li = document.createElement("li");
+      var num = document.createElement("span");
+      num.className = "num";
+      num.textContent = ("0" + (i + 1)).slice(-2);
+      var key = document.createElement("span");
+      key.className = "key";
+      key.textContent = item.key;
+      var line = document.createElement("span");
+      line.className = "line";
+      line.textContent = item.text;
+      li.appendChild(num);
+      li.appendChild(key);
+      li.appendChild(line);
+      ol.appendChild(li);
+    });
+  }
+
+  /* ── 오늘 밤 3분 루틴 카드 3장 ─────────────── */
+  function renderRoutine() {
+    document.getElementById("routinekicker").textContent = U.routineKicker;
+    document.getElementById("routinetitle").textContent = U.routineTitle;
+    var box = document.getElementById("routine");
+    box.innerHTML = "";
+    (U.routine || []).forEach(function (item) {
+      var card = document.createElement("div");
+      card.className = "rcard";
+      var n = document.createElement("span");
+      n.className = "n";
+      n.textContent = item.n;
+      var tt = document.createElement("p");
+      tt.className = "t";
+      tt.textContent = item.title;
+      var dd = document.createElement("p");
+      dd.className = "d";
+      dd.textContent = item.desc;
+      card.appendChild(n);
+      card.appendChild(tt);
+      card.appendChild(dd);
+      box.appendChild(card);
+    });
+  }
+
   function renderStart() {
+    renderChips();
+    renderFlow();
+    renderRoutine();
     document.getElementById("skicker").textContent = U.startKicker;
     document.getElementById("stitle").textContent = U.startTitle;
     document.getElementById("slead").textContent = U.startLead;
@@ -612,6 +854,7 @@
     var n = answeredCount();
     if (n === QS.length) {
       clearAll();
+      clearChips();
       renderStart();
       idx = 0;
       renderQuestion();
@@ -875,6 +1118,31 @@
     document.getElementById("avoidtext").textContent = persona.avoid;
     document.getElementById("notetitle").textContent = U.noteTitle;
     document.getElementById("notetext").textContent = U.note;
+
+    /* 결과 맨 아래: 7일 뒤 남는 3가지 */
+    document.getElementById("afterkicker").textContent = U.afterKicker;
+    document.getElementById("aftertitle").textContent = U.afterTitle;
+    var afterList = document.getElementById("afterlist");
+    afterList.innerHTML = "";
+    (U.after || []).forEach(function (item) {
+      var li = document.createElement("li");
+      var m = document.createElement("span");
+      m.className = "m";
+      m.textContent = item.mark + ".";
+      var body = document.createElement("div");
+      var tt = document.createElement("p");
+      tt.className = "t";
+      tt.textContent = item.title;
+      var dd = document.createElement("p");
+      dd.className = "d";
+      dd.textContent = item.desc;
+      body.appendChild(tt);
+      body.appendChild(dd);
+      li.appendChild(m);
+      li.appendChild(body);
+      afterList.appendChild(li);
+    });
+
     document.getElementById("againbtn").textContent = U.again;
 
     show("result");
@@ -988,6 +1256,7 @@
 
   document.getElementById("againbtn").addEventListener("click", function () {
     clearAll();
+    clearChips();
     renderStart();
   });
 
